@@ -650,8 +650,12 @@ function step(dir){ repN=0; if(typeof showReact==='function') showReact(false);
 }
 
 // ---------- аудио ----------
-const audio=new Audio(); audio.preload='auto';
-const pre=new Audio(); pre.preload='auto'; pre.muted=true;
+let audio=new Audio(); audio.preload='auto'; // два плеера по очереди: пока звучит один, второй уже загрузил следующий аят
+let pre=new Audio(); pre.preload='auto'; pre.muted=true;
+const AUD=[audio,pre]; let swapped=false;
+// событие слушаем у обоих плееров, но реагируем только на тот, что сейчас звучит
+const onA=(ev,fn)=>{ for(const el of AUD) el.addEventListener(ev,e=>{ if(e.target===audio) fn(e) }) };
+function unlockPre(){ if(unlockPre.ok) return; try{ pre.muted=true; const p=pre.play(); if(p) p.then(()=>{ pre.pause(); try{pre.currentTime=0}catch(e){} unlockPre.ok=true }).catch(()=>{}) }catch(e){} }
 const rec=()=>RECITERS.find(x=>x.id===st.rec)||RECITERS[0];
 // звук через свой прокси (Cloudflare Worker): он добавляет разрешение на обработку — тогда работает Muffled.
 // Адрес прокси вводится в Меню и хранится только в браузере.
@@ -728,18 +732,29 @@ function timeParts(segs){
   return out;
 }
 
+function preloadSrc(u){ if(!u) return; const abs=new URL(u,location.href).href; if(pre.src===abs) return; pre.src=u; try{pre.load()}catch(e){} }
+function preloadAyah(s,a){
+  if(rec().qc&&!qcFail){ const f=segCache[rec().qc+':'+s+':'+a]; if(f) preloadSrc(qcUrl(f.url)); else getSeg(rec().qc,s,a).then(g=>preloadSrc(qcUrl(g.url))).catch(()=>preloadSrc(url(s,a))); return }
+  preloadSrc(url(s,a));
+}
 function preloadNext(){
+  if(st.a===1&&st.s!==1&&st.s!==9&&!basmDone){ preloadAyah(st.s,1); return } // сейчас басмала — следом сам аят
   let s=st.s,a=st.a+1; if(a>COUNTS[s-1]){s++;a=1} if(s>114) return;
-  if(rec().qc&&!qcFail){prefetchSeg(s,a);return}
-  pre.src=url(s,a); try{pre.load()}catch(e){}
+  if(a===1&&s!==1&&s!==9) preloadSrc(url(1,1)); else preloadAyah(s,a);
 }
 function resetAyah(){stopTr();partIdx=0;parts=[{start:0,end:Infinity}];awaiting=false;partEnd=Infinity;srcKey='';hideCheck()}
-function setSrc(u,key){ if(srcKey!==key){audio.src=u;srcKey=key} }
+function setSrc(u,key){
+  if(srcKey===key) return;
+  const abs=new URL(u,location.href).href;
+  if(pre.src===abs&&pre.readyState>=2){ // следующий аят уже загружен во втором плеере — просто меняем плееры местами, без паузы
+    const old=audio; audio=pre; pre=old; audio.muted=false; try{old.pause()}catch(e){} old.muted=true; srcKey=key; swapped=true; return }
+  swapped=false; audio.src=u; srcKey=key;
+}
 
 async function playCurrent(){
   hideCheck(); $('playBtn').classList.remove('cue');
   inBasm=st.a===1&&st.s!==1&&st.s!==9&&!basmDone;
-  if(inBasm){ setKar(null); setSrc(url(1,1),'b:'+keyNow()); partEnd=Infinity; hl(-1); return startAt(0) }
+  if(inBasm){ setKar(null); setSrc(url(1,1),'b:'+keyNow()); partEnd=Infinity; hl(-1); startAt(0); preloadNext(); return }
   let src=url(st.s,st.a); parts=[{start:0,end:Infinity}]; setKar(null);
   if(rec().qc&&!qcFail){
     const k=rec().qc+':'+st.s+':'+st.a;
@@ -754,7 +769,7 @@ async function playCurrent(){
   }
   if(partIdx>=parts.length) partIdx=0;
   setSrc(src,keyNow()+(src.includes('everyayah')?':e':':q'));
-  playPart();
+  playPart(); preloadNext();
 }
 function playPart(){
   const p=parts[partIdx]; partEnd=p.end; hl(parts.length>1?partIdx:-1); startAt(p.start);
@@ -762,7 +777,12 @@ function playPart(){
 function startAt(ms){
   const seek=()=>{try{if(Math.abs(audio.currentTime*1000-ms)>150) audio.currentTime=ms/1000}catch(e){}};
   if(audio.readyState>=1) seek(); else if(ms>0) audio.addEventListener('loadedmetadata',seek,{once:true});
-  audio.play().then(()=>{playing=true;ui();wake(true);watch();$('rem').hidden=true;showReact(false);requestAnimationFrame(ribbonInView)}).catch(()=>{playing=false;ui()});
+  const ok=()=>{playing=true;ui();wake(true);watch();$('rem').hidden=true;showReact(false);requestAnimationFrame(ribbonInView)};
+  audio.play().then(ok).catch(()=>{
+    if(swapped){ swapped=false; const u=audio.src, o=audio; o.pause(); o.muted=true; audio=pre; pre=o; audio.muted=false; audio.src=u; // iPhone не дал второму плееру — играем по-старому
+      if(ms>0) audio.addEventListener('loadedmetadata',seek,{once:true}); audio.play().then(ok).catch(()=>{playing=false;ui()}); return }
+    playing=false;ui() });
+  swapped=false;
 }
 // --- закрашивание слов вслед за чтецом (по таймингам Quran.com) ---
 let kar=null, karEls=[], karKey='';
@@ -783,7 +803,7 @@ function karSync(){
     else if(el.classList.contains('sung')||el.classList.contains('sing')){ el.classList.remove('sung','sing'); el.style.removeProperty('--p') }
   }
 }
-audio.addEventListener('seeked',karSync);
+onA('seeked',karSync);
 function watch(){
   cancelAnimationFrame(wraf);
   const tick=()=>{ if(!playing) return; karSync(); if(checkEnd()) return; wraf=requestAnimationFrame(tick) };
@@ -793,7 +813,7 @@ function checkEnd(){
   if(playing&&partEnd!==Infinity&&audio.currentTime*1000>=partEnd){audio.pause();playing=false;ui();partDone();return true}
   return false;
 }
-audio.addEventListener('timeupdate',checkEnd);
+onA('timeupdate',checkEnd);
 // ---------- время слушания Корана за день (без русского перевода) ----------
 let lastT=-1, secAcc=0;
 const plural=(n,a,b,c)=>{const m=n%100,k=n%10; return m>10&&m<20?c:k===1?a:k>1&&k<5?b:c};
@@ -801,12 +821,12 @@ const dur=sec=>{const m=Math.floor(sec/60); if(m<1) return sec>0?'<1 мин':'0 
 function flushSecs(){ if(!day||secAcc<=0) return; const before=levelOf(day.read.length,day.pages,day.secs||0);
   day.secs=(day.secs||0)+secAcc; secAcc=0; saveDay(); const after=levelOf(day.read.length,day.pages,day.secs);
   if(after>before) levelUp(after); renderHappy() }
-audio.addEventListener('timeupdate',()=>{
+onA('timeupdate',()=>{
   const t=audio.currentTime;
   if(playing&&!inTr&&lastT>=0){ const dt=t-lastT; if(dt>0&&dt<2){ secAcc+=dt; lastActive=Date.now() } }
   lastT=t; if(secAcc>=10) flushSecs();
 });
-for(const ev of ['pause','ended','seeking','loadstart']) audio.addEventListener(ev,()=>{ lastT=-1; if(ev!=='seeking') flushSecs() });
+for(const ev of ['pause','ended','seeking','loadstart']) onA(ev,()=>{ lastT=-1; if(ev!=='seeking') flushSecs() });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushSecs() });
 function partDone(){
   awaiting=true; wake(false);
@@ -1006,8 +1026,8 @@ function roomIR(){ const len=Math.floor(actx.sampleRate*1.1), b=actx.createBuffe
 function mufApply(){ if(!mfx) return; const on=!!st.muf, k=(st.mufD??55)/100, t=actx.currentTime;
   mfx.lp.frequency.setTargetAtTime(on?1600-1250*k:20000,t,.15); mfx.wet.gain.setTargetAtTime(on?.12+.25*k:0,t,.2); mfx.dry.gain.setTargetAtTime(on?.95-.25*k:1,t,.2) }
 function buildMuf(){ if(mfx) return; ac();
-  const src=actx.createMediaElementSource(audio), lp=filt('lowpass',20000,.8), dry=actx.createGain(), wet=actx.createGain(), cv=actx.createConvolver();
-  cv.buffer=roomIR(); src.connect(lp); lp.connect(dry); lp.connect(cv); cv.connect(wet); dry.connect(actx.destination); wet.connect(actx.destination);
+  const src=AUD.map(el=>actx.createMediaElementSource(el)), lp=filt('lowpass',20000,.8), dry=actx.createGain(), wet=actx.createGain(), cv=actx.createConvolver();
+  cv.buffer=roomIR(); src.forEach(x=>x.connect(lp)); lp.connect(dry); lp.connect(cv); cv.connect(wet); dry.connect(actx.destination); wet.connect(actx.destination);
   mfx={src,lp,dry,wet}; mufApply() }
 async function setMuffle(on){
   ac(); const box=$('mufBox');
@@ -1022,7 +1042,7 @@ async function setMuffle(on){
     if(!res.every(Boolean)){ $('mufOn').checked=false; box.classList.remove('on'); st.muf=false; save();
       toast('Источник звука не разрешает обработку — muffled здесь недоступен'); return }
     const t=audio.currentTime, was=playing&&!audio.paused, cur=audio.src;
-    audio.crossOrigin='anonymous'; if(cur){ audio.src=px(cur); try{audio.load()}catch(e){} }
+    AUD.forEach(el=>el.crossOrigin='anonymous'); if(pre.src){ const u=pre.src; pre.src=px(u); try{pre.load()}catch(e){} } if(cur){ audio.src=px(cur); try{audio.load()}catch(e){} }
     buildMuf(); st.mufOK=true;
     if(cur){ audio.addEventListener('loadedmetadata',()=>{ try{audio.currentTime=t}catch(e){} },{once:true}); if(was) audio.play().catch(()=>{}) }
   }
@@ -1081,7 +1101,7 @@ function tlUI(){
   $('tlA').textContent=mmss(t); $('tlB').textContent=d&&isFinite(d)?'-'+mmss(d-t):'0:00';
   document.body.classList.toggle('playing',!!playing);
 }
-audio.addEventListener('timeupdate',tlUI); audio.addEventListener('loadedmetadata',tlUI); audio.addEventListener('emptied',tlUI);
+onA('timeupdate',tlUI); onA('loadedmetadata',tlUI); onA('emptied',tlUI);
 $('tlb').addEventListener('click',e=>{ const d=audio.duration; if(!d||!isFinite(d)||inTr) return;
   const r=$('tlb').getBoundingClientRect(); audio.currentTime=Math.max(0,Math.min(d-0.1,(e.clientX-r.left)/r.width*d)); tlUI() });
 
@@ -1091,7 +1111,7 @@ $('mOne').onclick=()=>setMode(1);
 $('mTr').onclick=()=>setMode(2);
 $('mRu').onclick=()=>{ st.trv=!st.trv; save(); modeUI(); sessLine(); toast(st.trv?'После аята — перевод голосом':'Перевод голосом выключен') };
 
-audio.addEventListener('ended',async()=>{
+onA('ended',async()=>{
   if(inTr){ trDone(); return }
   if(inBasm){basmDone=true;srcKey='';playCurrent();return}
   if(isMind()){playing=false;ui();partDone();return}
@@ -1102,6 +1122,10 @@ audio.addEventListener('ended',async()=>{
   if(st.trv){ playTr(); return } // сначала перевод голосом, решение «ждать или дальше» — после него
   if(st.mode===1){ st.pend=1; save(); stop(); $('playBtn').classList.add('cue'); showReact(true); return } // остаёмся на прочитанном аяте
   if(!step(1)) return;
+  if(st.mode===2){ // «Подряд»: следующий аят звучит сразу, экран догоняет
+    playCurrent(); await render();
+    if(rec().qc&&!qcFail){ const f=segCache[rec().qc+':'+st.s+':'+st.a]; if(f&&!inBasm) setKar(f.segments) }
+    return }
   await render();
   if(st.mode===1){stop();$('playBtn').classList.add('cue');return}
   if(st.mode===3&&session>=3){
@@ -1111,7 +1135,7 @@ audio.addEventListener('ended',async()=>{
   }
   playCurrent();
 });
-audio.addEventListener('error',()=>{
+onA('error',()=>{
   if(!audio.src||!srcKey) return;
   if(inTr){ trTry++; playTrSrc(); return }
   if(pxOn()&&audio.src.startsWith(st.pxBase)){ // прокси не ответил — возвращаемся к прямым адресам
@@ -1171,7 +1195,7 @@ async function go(dir){
   if(was) playCurrent();
 }
 $('playBtn').onclick=()=>{
-  unlockTTS(); try{ambResume();mufResume()}catch(e){}
+  unlockTTS(); unlockPre(); try{ambResume();mufResume()}catch(e){}
   if(playing){stop();showReact(true);lastActive=Date.now();awayDone=false;$('sess').textContent=V()?'Пауза. Отвлёкся — норм, респаун в любой момент':'Пауза. Отвлечься — нормально, вернуться — уже победа';return}
   if(Date.now()-lastActive>=IDLE_MS) onReturn(true);
   markActive();
@@ -2102,7 +2126,7 @@ $('connSave').onclick=async()=>{
   if(pb&&!/^https:\/\/[^/\s]+$/.test(pb)){ toast('Адрес прокси — только https://имя.workers.dev, без пути'); return }
   st.syncUrl=su; if(pb!==(st.pxBase||'')){ st.pxBase=pb; st.pxOK=false } save();
   if(!su&&st.sync){ st.sync=false; $('syncOn').checked=false; save() }
-  if(pb){ toast('Проверяю прокси…'); st.pxOK=await pxProbe(); save(); if(st.pxOK) audio.crossOrigin='anonymous';
+  if(pb){ toast('Проверяю прокси…'); st.pxOK=await pxProbe(); save(); if(st.pxOK) AUD.forEach(el=>el.crossOrigin='anonymous');
     toast(st.pxOK?'Подключения сохранены, прокси работает ✓':'Сохранено, но прокси не ответил — проверьте адрес') }
   else toast('Подключения сохранены');
   if(st.sync){ syncLast=''; pushSync(true) }
