@@ -65,7 +65,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .status b{color:var(--ink);font-weight:600}
 .cityHint{color:#f3e3a8;text-decoration:underline;text-underline-offset:3px}
 .row1{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
-.surah{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.surah{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;padding:0;color:inherit;font-family:inherit;cursor:pointer;text-align:left;max-width:100%}
+.surah b{text-decoration:underline dotted rgba(168,224,210,.55);text-underline-offset:4px}
 .surah span{color:var(--soft);font-weight:400}
 .iconbtn{flex:none;height:36px;min-width:44px;padding:0 14px;border-radius:18px;background:var(--glass);border:1px solid var(--line);font-size:14px;color:var(--soft)}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 140px);z-index:6;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#f3e3a8;color:#16120a;font-weight:600;font-size:14.5px;padding:10px 18px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .4s,transform .4s;max-width:90vw;text-align:center}
@@ -77,7 +78,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <button class="norm" id="norm" aria-live="polite"></button>
   <div class="status" id="status">Загрузка…</div>
   <div class="row1">
-    <div class="surahW"><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span><div class="surah" id="surahName">&nbsp;</div></div>
+    <div class="surahW"><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="surah" id="surahName" aria-label="Выбрать суру и аят">&nbsp;</button></div>
     <div style="display:flex;gap:8px;flex:none"><button class="iconbtn heart" id="favBtn" aria-label="В избранное" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.5 3.5 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button><button class="iconbtn heart" id="syncBtn" aria-label="Отправить прогресс в виджет" title="В виджет"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 21v-7M14 17l3-3 3 3"/></svg></button><button class="iconbtn" id="menuBtn" aria-label="Перейти и настройки">Меню</button></div>
   </div>
 </header>
@@ -294,6 +295,7 @@ body.playing .heartbtn .hbp{display:grid}
       <div><label for="inA">Аят</label><input id="inA" type="number" inputmode="numeric" min="1" value="1"></div>
     </div>
     <button class="go" id="goBtn">Перейти</button>
+    <div class="rnd"><button id="rndS">🎲 Случайная сура</button><button id="rndA">🎲 Случайный аят</button></div>
     <div class="f" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
       <div><label for="inCity">Город (для магриба)</label><input id="inCity" type="text" autocomplete="address-level2" placeholder="Например, Москва"></div>
       <div><label for="inGoal">Цель, стр.</label><input id="inGoal" type="number" inputmode="numeric" min="1" max="604" value="20"></div>
@@ -434,6 +436,10 @@ body.playing .eq{display:flex}
 .pctT small{display:block;font-size:11.5px;color:var(--soft);margin-top:1px}
 .pctC{font-size:13px;color:var(--soft);line-height:1.45;margin:14px 0 0}
 .pctC b{color:var(--ink);font-weight:600}
+.rnd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rnd button{min-height:46px;padding:8px 10px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2}
+.rnd button small{display:block;font-weight:400;font-size:11.5px;color:var(--soft);margin-top:3px}
+.rnd button:disabled{opacity:.5}
 .sunH{margin-top:18px;font-size:14px;font-weight:600;color:var(--ink)}
 .sunH span{display:block;font-weight:400;font-size:12px;color:var(--soft);margin-top:2px}
 .sunL{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -463,6 +469,19 @@ body.playing .eq{display:flex}
     <div class="amb" id="ambGrid"></div>
     <div class="tmore"><button id="ambOff">Выключить всё</button><button id="ambClose">Закрыть</button></div>
     <p class="note">Звуки рождаются прямо в телефоне — без загрузок и интернета. Чтение Корана звучит поверх них; держите фон тихим, чтобы он не мешал слушать. Если экран заблокирован, iPhone может приглушить фон.</p>
+  </div>
+</div>
+<div class="sheet" id="jmpSheet" aria-hidden="true">
+  <div class="panel tpanel" role="dialog" aria-label="Выбор суры и аята">
+    <h2><span>Куда идём</span><small id="jmpNow"></small></h2>
+    <div class="f">
+      <div><label for="jS">Сура</label><select id="jS"></select></div>
+      <div><label for="jA">Аят</label><input id="jA" type="number" inputmode="numeric" min="1" value="1"></div>
+    </div>
+    <button class="go" id="jGo">Перейти</button>
+    <div class="rnd"><button id="jRndS">🎲 Случайная сура<small>с начала суры</small></button><button id="jRndA">🎲 Случайный аят<small>с начала смыслового раздела</small></button></div>
+    <p class="note">«Случайный аят» начинает не с любого аята, а с начала руку — раздела, на которые Коран делят по смыслу (их 556). Так чтение не начнётся с середины мысли, где без предыдущих аятов смысл можно понять неверно. Место, где вы читали, запоминается: вернуться — «Меню → Вернуться к месту чтения».</p>
+    <div class="tmore"><button id="jClose">Закрыть</button></div>
   </div>
 </div>
 <div class="sheet" id="pctSheet" aria-hidden="true">
@@ -543,7 +562,7 @@ async function loadSurah(n){
   const j=await r.json(); if(j.code!==200) throw new Error('API');
   const [A,R]=j.data;
   const d={name:A.name,en:A.englishName,tr:A.englishNameTranslation,
-    ar:A.ayahs.map(x=>cleanAr(x.text,n,x.numberInSurah)), ru:R.ayahs.map(x=>x.text.trim()), pg:A.ayahs.map(x=>x.page||0)};
+    ar:A.ayahs.map(x=>cleanAr(x.text,n,x.numberInSurah)), ru:R.ayahs.map(x=>x.text.trim()), pg:A.ayahs.map(x=>x.page||0), rk:A.ayahs.map(x=>x.ruku||0)};
   surahs[n]=d;
   try{localStorage.setItem(SKEY+n,JSON.stringify(d))}catch(e){ // переполнение — чистим старый кэш
     try{Object.keys(localStorage).filter(k=>k.startsWith(SKEY)).forEach(k=>localStorage.removeItem(k));localStorage.setItem(SKEY+n,JSON.stringify(d))}catch(_){}}
@@ -1432,6 +1451,39 @@ function jumpTo(s,a){
   if(day&&!day.read.length){day.start=[s,a];saveDay()}
   closeSheet(); renderChips(); render(); backUI();
 }
+// ---------- 🎲 случайная сура и случайный аят (с начала смыслового раздела — руку) ----------
+function rndInt(n){ try{ const u=new Uint32Array(1); crypto.getRandomValues(u); return u[0]%n }catch(e){ return Math.floor(Math.random()*n) } }
+async function rukuStarts(n){
+  let d=null; try{ d=await loadSurah(n); if(!d.rk){ delete surahs[n]; try{localStorage.removeItem(SKEY+n)}catch(e){} d=await loadSurah(n) } }catch(e){ return [1] }
+  const r=d&&d.rk; if(!r||!r.length||!r[0]) return [1];
+  const out=[1]; for(let i=1;i<r.length;i++) if(r[i]!==r[i-1]) out.push(i+1); return out;
+}
+function rndJump(s,a,how){
+  if(!st.bm&&!st.sm&&!(st.s===s&&st.a===a)) st.bm=[st.s,st.a];
+  closeJmp(); jumpTo(s,a);
+  const n=names&&names[s-1]?names[s-1]:'';
+  toast(`🎲 ${how}: ${s}${n?' · '+n:''}${a>1?`, аят ${a}`:''}`);
+}
+async function randomSurah(){ let s; do{ s=1+rndInt(114) }while(s===st.s); rndJump(s,1,'Сура') }
+async function randomAyah(btns){
+  btns.forEach(b=>b.disabled=true);
+  let tot=0; const W=COUNTS.map((c,i)=>i+1===st.s?0:c); W.forEach(c=>tot+=c);
+  let r=rndInt(tot), s=1; for(let i=0;i<114;i++){ if(r<W[i]){ s=i+1; break } r-=W[i] }
+  const starts=(await rukuStarts(s)).filter(a=>!(s===st.s&&a===st.a));
+  btns.forEach(b=>b.disabled=false);
+  rndJump(s,starts.length?starts[rndInt(starts.length)]:1,'Аят');
+}
+function openJmp(){
+  $('jS').innerHTML=COUNTS.map((c,i)=>`<option value="${i+1}">${i+1}. ${(names&&names[i]?names[i]:'Сура '+(i+1)).replace(/[<>&"]/g,'')} (${c})</option>`).join('');
+  $('jS').value=st.s; $('jA').value=st.a; $('jA').max=COUNTS[st.s-1]; $('jmpNow').textContent=`сейчас ${st.s}:${st.a}`;
+  $('jmpSheet').classList.add('on'); $('jmpSheet').setAttribute('aria-hidden','false');
+}
+function closeJmp(){ $('jmpSheet').classList.remove('on'); $('jmpSheet').setAttribute('aria-hidden','true') }
+$('surahName').onclick=openJmp; $('jClose').onclick=closeJmp; $('jmpSheet').onclick=e=>{ if(e.target.id==='jmpSheet') closeJmp() };
+$('jS').onchange=()=>{ const s=+$('jS').value; $('jA').max=COUNTS[s-1]; $('jA').value=1 };
+$('jGo').onclick=()=>{ const s=Math.min(114,Math.max(1,+$('jS').value||1)), a=Math.min(COUNTS[s-1],Math.max(1,+$('jA').value||1)); closeJmp(); jumpTo(s,a) };
+$('jRndS').onclick=randomSurah; $('rndS').onclick=randomSurah;
+$('jRndA').onclick=()=>randomAyah([$('jRndA'),$('rndA')]); $('rndA').onclick=()=>randomAyah([$('jRndA'),$('rndA')]);
 function startAt0(s,kahf){ // запоминаем место чтения, чтобы к нему вернуться
   if(kahf) return startSun('kahf');
   if(!st.bm&&!(st.s===s&&st.a===1)) st.bm=[st.s,st.a];
