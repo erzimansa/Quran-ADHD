@@ -43,6 +43,36 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .hpL{white-space:nowrap}
 .hpS{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hpS:empty{display:none}
+#hbar[hidden]{display:none!important}
+/* ×10: минута Корана записывается десятикратно */
+.x10{display:inline-flex;align-items:baseline;gap:4px;margin:0 2px 0 6px;padding:0 8px;height:20px;line-height:20px;vertical-align:1px;border-radius:99px;background:linear-gradient(90deg,rgba(168,224,210,.2),rgba(243,227,168,.18));border:1px solid rgba(168,224,210,.4);color:#cfeee6;font:inherit;font-size:12px;cursor:pointer}
+.x10[hidden]{display:none}
+.x10 i{font-style:normal;font-weight:800;color:#a8e0d2;font-size:11px;letter-spacing:.02em}
+.x10 b{font-weight:700;color:#f3e3a8}
+.pctX{margin-top:10px}.pctX .x10{height:26px;line-height:26px;font-size:14px;margin:0;padding:0 12px}.pctX .x10 i{font-size:13px}
+.ayL{display:grid;gap:10px;margin-top:12px}
+.ayS{border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:10px 12px}
+.ayS h4{margin:0 0 8px;font-size:14.5px;font-weight:650;display:flex;justify-content:space-between;gap:8px}
+.ayS h4 small{font-weight:400;color:var(--soft);font-size:12.5px;white-space:nowrap}
+.ayR{display:flex;flex-wrap:wrap;gap:6px}
+.ayR button{height:30px;padding:0 11px;border-radius:9px;background:rgba(168,224,210,.1);border:1px solid rgba(168,224,210,.3);color:#cfeee6;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ayE{color:var(--soft);font-size:14px;padding:14px 2px}
+.xEq{display:flex;align-items:stretch;gap:8px;margin-top:14px}
+.xEq>div{flex:1;border-radius:16px;padding:12px 12px 10px;background:var(--glass);border:1px solid var(--line);text-align:center}
+.xEq .op{flex:none;align-self:center;background:none;border:0;padding:0;font-size:20px;font-weight:800;color:#a8e0d2}
+.xEq b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.xEq small{display:block;font-size:11.5px;color:var(--soft);margin-top:3px}
+.xEq .res{background:linear-gradient(160deg,rgba(168,224,210,.16),rgba(243,227,168,.14));border-color:rgba(243,227,168,.35)}
+.xEq .res b{color:#f3e3a8}
+.xBars{margin-top:16px;display:grid;gap:9px}
+.xBar{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.xBar span{color:var(--soft)}
+.xBar em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.xBar div{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.xBar div i{display:block;height:100%;border-radius:6px}
+.xQ{margin-top:16px;display:grid;gap:8px}
+.xQ div{border-left:3px solid #a8e0d2;padding:6px 0 6px 12px;font-size:14px;line-height:1.45}
+.xQ div small{display:block;color:var(--soft);font-size:12px;margin-top:3px}
 .hpV{flex:none}
 .hpV{background:none;border:0;padding:0 0 1px;cursor:pointer;text-decoration:underline dotted rgba(168,224,210,.55);text-decoration-thickness:1.5px;text-underline-offset:5px;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .bar{position:relative;height:9px;margin-top:4px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -50,15 +80,27 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .bar b{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#f3e3a8,#fff6d6);border-radius:8px;transition:width .8s;opacity:.9}
 .bar u{position:absolute;top:2px;bottom:2px;left:50%;width:1px;background:rgba(255,255,255,.22)}
 .bar.over{box-shadow:0 0 18px rgba(243,227,168,.35)}
+.hp[hidden]{display:none!important}.status:empty{display:none}
+.sp{display:grid;grid-template-columns:1fr 1fr .9fr 1.35fr .85fr .85fr;margin-top:4px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);padding:9px 2px}
+.sp>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 2px;border:0;background:none;color:var(--ink);font:inherit;min-width:0;border-radius:0}
+.sp>*+*{border-left:1px solid var(--line)}
+.sp .spP b{color:#a8e0d2;font-size:18px}
+.sp b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;color:#f2f5fa}
+.sp small{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:#a3adbf;white-space:nowrap;line-height:1.2}
+.sp .spMin.ok b{color:#a8e0d2}
+.sp .spX small{color:#f3e3a8;font-weight:650}
+.sp button{cursor:pointer}
+#hpS{display:none!important}
 .norm{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0;font-size:13.5px;color:var(--soft);text-align:left}
 .norm{position:relative;width:100%;padding-bottom:6px}
+.norm[hidden]{display:none!important}
 .norm .ok{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(168,224,210,.18);color:var(--acc);font-weight:800;font-size:12.5px}
 .norm.done .ok{background:#3ccf7a;color:#05230f;font-size:14px;box-shadow:0 0 14px rgba(60,207,122,.45)}
 .norm .lvT{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .norm .lvT b{color:var(--ink);font-weight:600}
 .norm.done .lvT b{color:#9ff0c0}
 .norm .lvN{color:var(--soft)}
-.norm .lvBar{position:absolute;left:30px;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,#3ccf7a,var(--acc));max-width:calc(100% - 30px);transition:width .6s}
+.norm .lvBar{display:none!important;position:absolute;left:30px;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,#3ccf7a,var(--acc));max-width:calc(100% - 30px);transition:width .6s}
 .norm.pop .ok{animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 .status{margin-top:7px;font-size:13.5px;line-height:1.45;color:var(--soft);font-variant-numeric:tabular-nums}
@@ -73,13 +115,21 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <header class="top">
-  <div class="hp"><span class="hpLc"><span class="hpL" id="hpL">Счастье дня</span><span class="hpS" id="hpS"></span></span><button class="hpV" id="hpV" aria-label="Сколько времени до 100%">0%</button></div>
-  <div class="bar" id="hbar" role="progressbar" aria-label="Счастье дня" aria-valuemin="0" aria-valuemax="100"><i id="hfill"></i><b id="hover"></b><u></u></div>
-  <button class="norm" id="norm" aria-live="polite"></button>
+  <div class="hp" hidden><span class="hpLc"><span class="hpL" id="hpL">Счастье дня</span><span class="hpS" id="hpS"><span id="hpSa"></span><button class="x10" id="hpX" hidden aria-label="Время с Кораном, умноженное на 10 — почему"><i>×10</i><b id="hpXv"></b></button><span id="hpSb"></span></span></span><button class="hpV" id="hpV" aria-label="Сколько времени до 100%">0%</button></div>
+  <div class="bar" id="hbar" hidden role="progressbar" aria-label="Счастье дня" aria-valuemin="0" aria-valuemax="100"><i id="hfill"></i><b id="hover"></b><u></u></div>
+  <button class="norm" id="norm" aria-live="polite" hidden></button>
+  <div class="sp" id="sp">
+    <button class="spP" id="spP" aria-label="Процент от цели дня — сколько осталось"><b id="spPV">0%</b><small id="spPL">цели</small></button>
+    <button class="spMin" id="spMin" aria-label="Минимум по Ибн Аббасу"><b id="spMinV">0/3</b><small>минимум</small></button>
+    <button id="spAyB" aria-label="Какие аяты прослушаны сегодня"><b id="spAy">0</b><small id="spAyL">аятов</small></button>
+    <button class="spX" id="spX" aria-label="Время с Кораном ×10"><b id="spT">0 мин</b><small id="spTx">×10</small></button>
+    <div><b id="spR">↩ 0</b><small>возвр.</small></div>
+    <div><b id="spS">🌱 0</b><small id="spSL">дней</small></div>
+  </div>
   <div class="status" id="status">Загрузка…</div>
   <div class="row1">
     <div class="surahW"><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="surah" id="surahName" aria-label="Выбрать суру и аят">&nbsp;</button></div>
-    <div style="display:flex;gap:8px;flex:none"><button class="iconbtn heart" id="favBtn" aria-label="В избранное" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.5 3.5 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button><button class="iconbtn heart" id="syncBtn" aria-label="Отправить прогресс в виджет" title="В виджет"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 21v-7M14 17l3-3 3 3"/></svg></button><button class="iconbtn" id="menuBtn" aria-label="Перейти и настройки">Меню</button></div>
+    <div style="display:flex;gap:8px;flex:none"><button class="iconbtn heart" id="favBtn" aria-label="В избранное" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.5 3.5 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button><button class="iconbtn heart" id="syncBtn" hidden aria-label="Отправить прогресс в виджет" title="В виджет"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 21v-7M14 17l3-3 3 3"/></svg></button><button class="iconbtn" id="menuBtn" aria-label="Перейти и настройки">Меню</button></div>
   </div>
 </header>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -175,6 +225,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </main>
 
 <style>
+/* полоска как под рилсом: где мы в текущем аяте */
+.rbar{flex:none;position:relative;height:16px;margin:0 6px -2px;display:flex;align-items:center;touch-action:none;cursor:pointer;opacity:0;transition:opacity .3s}
+.rbar.on{opacity:1}
+.rbt{position:relative;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;transition:height .15s}
+.rbt i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,#7fd0bd,#a8e0d2);box-shadow:0 0 10px rgba(168,224,210,.6)}
+.rbar.tr .rbt i{background:linear-gradient(90deg,#e8d48a,#f3e3a8);box-shadow:0 0 10px rgba(243,227,168,.5)}
+.rbar.drag .rbt{height:7px}
+.rbTip{position:absolute;bottom:16px;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:rgba(10,14,24,.9);border:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.rbar.drag .rbTip{opacity:1}
+@media (prefers-reduced-motion:reduce){.rbt i{box-shadow:none}}
 .dock{flex:none;background:rgba(10,14,24,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:8px 10px}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -236,6 +296,7 @@ body.playing .heartbtn .hbp{display:grid}
 @keyframes cue{0%,100%{box-shadow:0 0 0 5px rgba(168,224,210,.08),0 6px 22px rgba(168,224,210,.18)}50%{box-shadow:0 0 0 11px rgba(168,224,210,.16),0 6px 30px rgba(168,224,210,.35)}}
 .sess{text-align:center;font-size:11.5px;color:var(--dim);margin-top:5px;font-variant-numeric:tabular-nums}
 </style>
+<div class="rbar" id="rbar" role="slider" aria-label="Где мы в аяте" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rbt"><i id="rbF"></i></div><span class="rbTip" id="rbTip"></span></div>
 <footer class="dock">
   <div class="chips" id="chips" role="group" aria-label="Чтец"></div>
   <div class="react" id="react" hidden role="group" aria-label="Реакция на аят">
@@ -261,7 +322,7 @@ body.playing .heartbtn .hbp{display:grid}
     <button id="mRep" aria-pressed="false" aria-label="Повтор аята"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
   </div>
   <div class="tl" id="tl" aria-label="Прогресс аята"><span id="tlA">0:00</span><div class="tlb" id="tlb"><i id="tlf"></i></div><span id="tlB">0:00</span></div>
-  <div class="sess" id="sess"></div>
+  <div class="sess" id="sess"></div><style>.sess:empty{display:none}#mAmb,#tafBtn,#syncBtn{display:none!important}.tbtns:not(:has(.tbtn:not([hidden]):not(#tafBtn))){display:none}#mus,#ar{cursor:pointer}</style>
 </footer>
 
 </div>
@@ -308,6 +369,7 @@ body.playing .heartbtn .hbp{display:grid}
       <label for="inPx">Адрес прокси (для Muffled)</label><input id="inPx" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://quran-px.….workers.dev">
       <p>Оба адреса хранятся только в этом браузере и не попадают в код сайта.</p>
       <button class="go" id="connSave">Сохранить подключения</button>
+      <button class="go" id="syncNow" style="margin-top:8px;background:var(--glass);color:var(--ink);border:1px solid var(--line)">Отправить прогресс в виджет сейчас</button>
     </div>
     <p class="note" id="mgNote" style="margin-top:8px"></p>
     <div class="sz"><span>Размер текста</span><div><button id="szM" aria-label="Меньше">A−</button><button id="szP" aria-label="Больше">A+</button></div></div>
@@ -358,6 +420,7 @@ body.playing .heartbtn .hbp{display:grid}
 </div>
 
 <style>
+.chip.rec1{position:static;box-shadow:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:13px;height:32px;padding:0 13px}.chip.rec1 .rcP{color:var(--soft)}
 .chip.pace{position:sticky;left:0;z-index:1;color:var(--acc);border-color:rgba(168,224,210,.35);background:#0f1520;box-shadow:8px 0 10px rgba(10,14,24,.9)}
 .recH{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}
 .recH:first-child{margin-top:0}
@@ -393,7 +456,7 @@ body.playing .eq{display:flex}
 .iconbtn.heart[aria-pressed=true]{color:#ff5c7a;border-color:rgba(255,92,122,.45)}
 .iconbtn.heart[aria-pressed=true] svg{fill:#ff5c7a}
 .heart.pop svg{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
-.tl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tl{display:none!important;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 .tlb{flex:1;height:14px;display:flex;align-items:center;cursor:pointer;touch-action:none}
 .tlb::before{content:'';position:absolute}
 .tlb{position:relative}
@@ -484,11 +547,38 @@ body.playing .eq{display:flex}
     <div class="tmore"><button id="jClose">Закрыть</button></div>
   </div>
 </div>
+<div class="sheet" id="aySheet" aria-hidden="true">
+  <div class="panel tpanel" role="dialog" aria-label="Прослушано сегодня">
+    <h2><span>Прослушано сегодня</span><small id="ayN"></small></h2>
+    <div class="ayL" id="ayL"></div>
+    <p class="note">Нажмите на диапазон — перейдёте к его началу. Повторы считаются один раз. День начинается с магриба.</p>
+    <div class="tmore"><button id="ayClose">Закрыть</button></div>
+  </div>
+</div>
+<div class="sheet" id="x10Sheet" aria-hidden="true">
+  <div class="panel tpanel" role="dialog" aria-label="Время умноженное на 10">
+    <h2><span>Минута Корана ×10</span><small>сегодня</small></h2>
+    <div class="xEq"><div><b id="xA">0 мин</b><small>с Кораном</small></div><div class="op">×10</div><div class="res"><b id="xB">0 мин</b><small>записано в награде</small></div></div>
+    <div class="xBars">
+      <div class="xBar"><span>Коран ×10</span><div><i style="width:100%;background:linear-gradient(90deg,#a8e0d2,#f3e3a8)"></i></div><em id="xBq"></em></div>
+      <div class="xBar"><span>Лента ×1</span><div><i style="width:10%;background:#5d6880"></i></div><em id="xBl"></em></div>
+    </div>
+    <p class="pctC" id="xNote"></p>
+    <div class="xQ">
+      <div>Кто придёт с добрым делом, тому — десятикратное воздаяние, а кто придёт со злым, тому воздастся лишь равным ему.<small>Коран, 6:160 — смысловой перевод</small></div>
+      <div>Кто прочтёт одну букву из Книги Аллаха, тому за неё — благое дело, а благое дело — десятикратно. «Алиф, лям, мим» — это не одна буква: алиф — буква, лям — буква и мим — буква.<small>Ат-Тирмизи, 2910 — хороший достоверный</small></div>
+      <div>Благое дело Аллах записывает от десяти до семисот раз и больше, а плохое — лишь как одно.<small>Аль-Бухари 6491, Муслим 131</small></div>
+    </div>
+    <p class="note">×10 — нижняя граница: Аллах умножает и больше, кому пожелает (2:261). Умножаются не минуты, а награда — время здесь просто способ это почувствовать.</p>
+    <div class="tmore"><button id="x10Close">Закрыть</button></div>
+  </div>
+</div>
 <div class="sheet" id="pctSheet" aria-hidden="true">
   <div class="panel tpanel" role="dialog" aria-label="Время до цели">
     <h2><span id="pctH">До 100%</span><small id="pctNow"></small></h2>
     <div class="pctBig" id="pctBig"></div>
     <div class="pctSub" id="pctSub"></div>
+    <div class="pctX" id="pctX"></div>
     <div class="pctT" id="pctT"></div>
     <p class="pctC" id="pctC"></p>
     <div class="tmore"><button id="pctRec">Сменить чтеца</button><button id="pctClose">Закрыть</button></div>
@@ -613,12 +703,13 @@ function showMsg(text,btn,fn){
   if(btn){m.append(document.createElement('br'));const b=document.createElement('button');b.textContent=btn;b.onclick=fn;m.append(b)}
 }
 function renderChips(){
-  $('chips').innerHTML=`<button class="chip pace" id="recMore" aria-label="Все чтецы по темпу">Темп ▾</button>`+RECITERS.map(r=>`<button class="chip" data-id="${r.id}" aria-pressed="${r.id===st.rec}">${r.name}</button>`).join('');
+  const R=rec(); $('chips').innerHTML=`<button class="chip pace rec1" id="recMore" aria-label="Чтец: ${R.name}. Выбрать другого"><span class="rcN">${R.name}</span> ▾</button>`;
   $('chips').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
   sessLine();
 }
 function sessLine(){
   if(st.rep){$('sess').textContent=`🔁 ${V()?'На репите':'Повтор'}${repN?`: ${repN+1}-й раз`:''} · пусть в голове крутится этот аят`;return}
+  $('sess').textContent=''; if(st.mode!==MIND) return; // подсказки про режимы больше не висят на экране
   if(st.mode===2){$('sess').textContent=`Подряд: аят${st.trv?' → перевод':''} → дальше сам · прослушано: ${session}`;return}
   if(st.mode===1&&st.trv){$('sess').textContent=session?`Аят → перевод → ждём 🫀 · прослушано: ${session}`:'Аят → перевод голосом → ждём ваше 🫀';return}
   if(st.mode===MIND){$('sess').textContent=rec().qc&&!qcFail?'Длинные аяты делятся по знакам вакфа':'У этого чтеца нет разметки — аят целиком. Частями: Шурейм, Шатри, Хусари, Афаси';return}
@@ -925,6 +1016,8 @@ function openPct(){
   $('pctNow').textContent=`сейчас ${pct<10&&pct>0?pct.toFixed(1):Math.floor(pct)}%`;
   if(left>0.001){ $('pctBig').textContent=fmtT(left*spp); $('pctSub').textContent=`осталось ${fmtP(left)} · чтец: ${r.name} (${paceOf(r.t).toLowerCase()})` }
   else { $('pctBig').textContent=SM?'Сура дочитана 🌙':'Цель выполнена ✓'; $('pctSub').textContent=`Всё, что дальше, — сверх цели. Чтец: ${r.name} (${paceOf(r.t).toLowerCase()})` }
+  { const X=$('pctX'); X.textContent=''; if(left>0.001){ const b=document.createElement('button'); b.className='x10'; const i=document.createElement('i'); i.textContent='×10'; const v=document.createElement('b'); v.textContent=`≈ ${fmtX10(left*spp)} в награде`; b.append(i,v); b.onclick=openX10; X.append(b) } }
+  if(nextMg&&!SM){ const ms=nextMg-Date.now(); if(ms>0){ const h=Math.floor(ms/3.6e6),mm=Math.floor(ms%3.6e6/6e4); $('pctSub').textContent+=` · новый день через ${h?h+' ч ':''}${mm} мин (магриб)` } }
   const T=$('pctT'); T.textContent='';
   [1,5,10,25,50,100].forEach(v=>{ const pg=total*v/100, c=document.createElement('div');
     const b=document.createElement('b'); b.textContent=`${v}%`; const sp=document.createElement('span'); sp.textContent=fmtT(pg*spp);
@@ -940,6 +1033,15 @@ function openPct(){
   else if(st.trv) C.append('С переводом голосом выйдет заметно дольше — после пары минут чтения здесь появится ваш реальный темп.');
   $('pctSheet').classList.add('on'); $('pctSheet').setAttribute('aria-hidden','false');
 }
+function fmtX10(sec){ const m=Math.round(sec*10/60); if(m<60) return `${Math.max(1,m)} мин`; const h=m/60; return h<10?`${(Math.round(h*10)/10).toString().replace('.',',')} ч`:`${Math.round(h)} ч` }
+function openX10(){
+  const sec=day?(day.secs||0)+secAcc:0, m=Math.max(0,Math.round(sec/60));
+  $('xA').textContent=dur(sec); $('xB').textContent=dur(sec*10); $('xBq').textContent=fmtX10(sec); $('xBl').textContent=dur(sec);
+  $('xNote').textContent=m>=1?`Чтобы по счёту догнать ваши ${dur(sec)} с Кораном, ленте понадобилось бы ${dur(sec*10)}. Каждая минута здесь — фора.`:'Даже минута с Кораном весит как десять.';
+  closePct(); $('x10Sheet').classList.add('on'); $('x10Sheet').setAttribute('aria-hidden','false');
+}
+function closeX10(){$('x10Sheet').classList.remove('on');$('x10Sheet').setAttribute('aria-hidden','true')}
+$('hpX').onclick=e=>{ e.stopPropagation(); openX10() }; $('x10Close').onclick=closeX10; $('x10Sheet').onclick=e=>{if(e.target.id==='x10Sheet') closeX10()};
 function closePct(){$('pctSheet').classList.remove('on');$('pctSheet').setAttribute('aria-hidden','true')}
 $('hpV').onclick=openPct; $('hbar').onclick=openPct; $('pctClose').onclick=closePct; $('pctSheet').onclick=e=>{if(e.target.id==='pctSheet') closePct()};
 $('pctRec').onclick=()=>{ closePct(); $('recMore').click() };
@@ -1080,7 +1182,8 @@ $('react').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const
 let lastTap=0;
 $('card').addEventListener('touchend',e=>{ if(e.target.closest('button,a')){ lastTap=0; return } const t=Date.now(); if(t-lastTap<300){ e.preventDefault(); likeTap() } lastTap=t },{passive:false});
 $('card').addEventListener('dblclick',e=>{ if(!e.target.closest('button,a')) likeTap() });
-function likeTap(){ try{getSelection().removeAllRanges()}catch(e){} bigHeart(); const n=addFav(); if(n) toast(V()?'♥ Лайкнул аят — он в «Избранном»':'♥ Аят добавлен в избранное') }
+let likeAt=0;
+function likeTap(){ likeAt=Date.now(); try{getSelection().removeAllRanges()}catch(e){} bigHeart(); const n=addFav(); if(n) toast(V()?'♥ Лайкнул аят — он в «Избранном»':'♥ Аят добавлен в избранное') }
 
 // ---------- 🌙 таймер сна ----------
 let sleepAt=0, sleepT=0;
@@ -1102,6 +1205,24 @@ function tlUI(){
   document.body.classList.toggle('playing',!!playing);
 }
 onA('timeupdate',tlUI); onA('loadedmetadata',tlUI); onA('emptied',tlUI);
+// ---------- полоска под аятом (как под рилсом): плавно, каждый кадр ----------
+let rbRaf=0, rbDrag=false;
+function rbDraw(){
+  const d=audio.duration, ok=d&&isFinite(d)&&d>0, f=ok?Math.min(1,audio.currentTime/d):0, bar=$('rbar');
+  bar.classList.toggle('on',ok&&(!audio.paused||audio.currentTime>0.05)); bar.classList.toggle('tr',!!(inTr||inBasm));
+  if(!rbDrag){ $('rbF').style.transform=`scaleX(${f})`; bar.setAttribute('aria-valuenow',Math.round(f*100)) }
+  rbRaf=!audio.paused&&!audio.ended?requestAnimationFrame(rbDraw):0;
+}
+function rbKick(){ if(!rbRaf) rbRaf=requestAnimationFrame(rbDraw) }
+onA('play',rbKick); onA('playing',rbKick); onA('pause',()=>requestAnimationFrame(rbDraw)); onA('seeked',()=>requestAnimationFrame(rbDraw)); onA('loadedmetadata',()=>requestAnimationFrame(rbDraw)); onA('emptied',()=>requestAnimationFrame(rbDraw));
+{ const bar=$('rbar');
+  const pos=e=>{ const r=bar.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)) };
+  const show=f=>{ const d=audio.duration; $('rbF').style.transform=`scaleX(${f})`; const tip=$('rbTip'); tip.textContent=`${mmss(f*d)} / ${mmss(d)}`; tip.style.left=Math.max(30,Math.min(bar.clientWidth-30,f*bar.clientWidth))+'px' };
+  bar.addEventListener('pointerdown',e=>{ const d=audio.duration; if(!d||!isFinite(d)||inTr) return; rbDrag=true; bar.classList.add('drag'); try{bar.setPointerCapture(e.pointerId)}catch(x){} show(pos(e)) });
+  bar.addEventListener('pointermove',e=>{ if(rbDrag) show(pos(e)) });
+  const end=e=>{ if(!rbDrag) return; rbDrag=false; bar.classList.remove('drag'); const d=audio.duration; if(d&&isFinite(d)){ try{ audio.currentTime=Math.min(d-0.1,pos(e)*d) }catch(x){} } tlUI(); requestAnimationFrame(rbDraw) };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',()=>{ rbDrag=false; bar.classList.remove('drag'); requestAnimationFrame(rbDraw) });
+}
 $('tlb').addEventListener('click',e=>{ const d=audio.duration; if(!d||!isFinite(d)||inTr) return;
   const r=$('tlb').getBoundingClientRect(); audio.currentTime=Math.max(0,Math.min(d-0.1,(e.clientX-r.left)/r.width*d)); tlUI() });
 
@@ -1311,9 +1432,6 @@ const REMS=[
   {id:'focus',t:'10 минут подряд — это много',
    b:'Исследовательница внимания Глория Марк наблюдала за людьми на работе: в среднем человек занимался одним делом около трёх минут, прежде чем переключиться. Десять минут на одном — уже больше, чем обычно удаётся.',
    src:'Глория Марк, интервью Gallup «Too Many Interruptions at Work?»',url:'https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx'},
-  {id:'pomodoro',t:'Один «помидор»',
-   b:'25 минут — отрезок техники «Помодоро». Советы для людей с СДВГ: пообещать себе 25 минут, делить большое на маленькие шаги и отмечать каждый — мотивация растёт от видимого прогресса.',
-   src:'University of Minnesota, «ADHD Skills: Getting Started»',url:'https://effectiveu.umn.edu/academics/adhd-executive-functioning/adhd-skills-getting-started'},
   {id:'habit',t:'Привычка — это повторение, а не идеальность',
    b:'В исследовании UCL новое ежедневное действие становилось автоматическим в среднем за 66 дней (у разных людей — от 18 до 254). Один пропущенный день почти не влиял на результат. Поэтому серия-дерево 🌱 в плеере не рвётся из-за одного пропуска.',
    src:'Lally и др., 2010, European Journal of Social Psychology',url:'https://bps.org.uk/research-digest/how-form-habit'},
@@ -1356,7 +1474,7 @@ const REMS=[
   {id:'yasin',t:'А сура Йа Син?',
    b:'Хадисы о том, что Йа Син — «сердце Корана», и о её особой награде слабые: хадис ат-Тирмизи 2887 аль-Албани назвал выдуманным. Особой Сунны читать её в определённое время нет. Но читать её, как любую суру, — благо: за каждую букву десять наград. В плеере она есть для удобства.',
    src:'Ат-Тирмизи 2887 (аль-Албани: мауду‘, Darussalam: слабый); IslamQA № 654',url:'https://islamqa.info/tg/answers/654'},
-  {id:'norm',t:'Норма Ибн Аббаса — 3 аята',
+  {id:'norm',t:'Минимум по Ибн Аббасу — 3 аята',
    b:'Не нужно ждать сил на 20 страниц. Ибн Аббас говорил о трёх аятах после дневных дел — с этого и начни. Ибн аль-Джаузи сказал: «Тот, у кого есть мусхаф, пусть читает по нему каждый день, даже если речь идёт о нескольких аятах, чтобы не быть в числе тех, кто оставил Коран». Три аята — и сегодня Коран не оставлен.',
    src:'Ад-Дарими, № 3379; Ибн аль-Джаузи, «Минхадж аль-касыдин», 1/252',url:''},
   {id:'abbas',t:'«Сейчас не время, нет настроя»',
@@ -1377,7 +1495,7 @@ function showRem(){
   else if(day&&day.read.length<NORM) r=REMS.find(x=>x.id==='norm');
   else if(st.mode===2) r=REMS.find(x=>x.id==='listen');
   else{ const pool=REMS.filter(x=>!['kahf','norm','yasin'].includes(x.id)), n=Math.floor(Date.now()/864e5); r=pool[n%pool.length] }
-  $('remT').textContent=V()&&r.id==='kahf'?'Пятничный квест: сура аль-Кахф':V()&&r.id==='norm'?'Дейли-минимум: 3 аята (норма Ибн Аббаса)':r.t; $('remB').textContent=r.b;
+  $('remT').textContent=V()&&r.id==='kahf'?'Пятничный квест: сура аль-Кахф':V()&&r.id==='norm'?'Минимум на сегодня: 3 аята (по Ибн Аббасу)':r.t; $('remB').textContent=r.b;
   const act=$('remAct'); act.hidden=!['kahf','norm','mulk'].includes(r.id);
   if(r.id==='mulk'){ $('remT').textContent=V()?'Ночной квест: аль-Мульк 🌙':r.t; act.textContent=V()?'Взять квест':'Читать аль-Мульк'; act.onclick=()=>startSun('mulk') }
   else if(r.id==='kahf'){ act.textContent=V()?'Взять квест':'Читать аль-Кахф'; act.onclick=()=>startAt0(18,true) }
@@ -1772,6 +1890,11 @@ async function openTaf(){
 }
 function closeTaf(){$('tsheet').classList.remove('on');$('tsheet').setAttribute('aria-hidden','true')}
 $('tafBtn').onclick=openTaf; $('tClose').onclick=closeTaf;
+// тафсир — нажатием на страницу Корана (ждём чуть-чуть: двойное нажатие — это «лайк»)
+for(const id of ['mus','ar']) $(id).addEventListener('click',e=>{ if(e.target.closest('button,a')) return; const t0=Date.now(); setTimeout(()=>{ if(likeAt<t0) openTaf() },320) });
+// звуки фона — нажатием на пустой фон
+$('stage').addEventListener('click',e=>{ if(e.target.closest('#card,#rem,#msg,button,a,input,select')) return; openAmb() });
+if(!st.hintTap){ st.hintTap=1; save(); setTimeout(()=>toast('Нажмите на страницу Корана — откроется тафсир. На пустой фон — дождь, камин, море'),3500) }
 $('tsheet').onclick=e=>{if(e.target.id==='tsheet') closeTaf()};
 $('tMore').onclick=()=>{tShown=Math.min(tAllParts.length,tShown+3);tRender();
   const li=$('tList').children[tShown-1]; li&&li.scrollIntoView({behavior:'smooth',block:'nearest'})};
@@ -1938,23 +2061,30 @@ function renderHappy(){
   if(!day) return;
   const goal=st.goal||20, SM=st.sm&&sunOf(st.sm.id), pct=SM?sunPct():day.pages/goal*100;
   $('hpL').textContent=SM?SM.t:'Счастье дня'; $('hbar').setAttribute('aria-label',SM?SM.t:'Счастье дня');
-  $('hpV').textContent=(pct<10&&pct>0?pct.toFixed(1):Math.floor(pct))+'%';
+  $('hpV').textContent=(pct<10&&pct>0?pct.toFixed(1):Math.floor(pct))+'%'; $('spPV').textContent=$('hpV').textContent; $('spPL').textContent=SM?SM.t:'цели';
   $('hfill').style.width=Math.min(100,pct)+'%';
   $('hover').style.width=(pct>100?Math.min(100,pct-100):0)+'%';
   $('hbar').classList.toggle('over',pct>=100);
   { const pb=$('playBtn'); pb.style.setProperty('--glow',(0.12+0.6*Math.min(1,pct/100)).toFixed(2)); pb.classList.toggle('gold',pct>=100) }
   $('hbar').setAttribute('aria-valuenow',Math.round(pct));
   const n=day.read.length; renderNorm(n); const tr=tracks(); if(tr>(day.trk||0)){ day.trk=tr; saveDay(); setTimeout(()=>toast(V()?`♫ Трек скипнут: Коран вместо ${tr}-го трека сегодня`:`Сегодня Коран заменил уже ${tr} ${plural(tr,'трек','трека','треков')}`),300) }
-  const sk=streak(); $('hpS').textContent=`${n} ${plural(n,'аят','аята','аятов')} · ${dur((day.secs||0)+secAcc)}`+(day.ret?` · ↩ ${day.ret}`:'')+(sk>1?` · ${treeOf(sk)} ${sk}`:''); $('norm').title=tr?`Сегодня Коран вместо ≈${tr} ${plural(tr,'трека','треков','треков')}`:''; $('hpS').title=sk>1?`${sk} ${plural(sk,'день','дня','дней')} с нормой`:'';
+  const sk=streak(), sec=(day.secs||0)+secAcc;
+  $('hpSa').textContent=`${n} ${plural(n,'аят','аята','аятов')} · ${dur(sec)}`;
+  $('hpX').hidden=sec<30; $('hpXv').textContent=fmtX10(sec);
+  $('hpSb').textContent=(day.ret?` · ↩ ${day.ret}`:'')+(sk>1?` · ${treeOf(sk)} ${sk}`:'');
+  { const ok=n>=NORM; $('spMin').classList.toggle('ok',ok); $('spMinV').textContent=ok?'✓':`${n}/${NORM}`;
+    $('spAy').textContent=n; $('spAyL').textContent=plural(n,'аят','аята','аятов');
+    $('spT').textContent=dur(sec); $('spTx').textContent=sec>=30?`×10 = ${fmtX10(sec)}`:'×10';
+    $('spR').textContent=`↩ ${day.ret||0}`; const k=Math.max(sk,ok?1:0); $('spS').textContent=`${treeOf(k)} ${k}`; $('spSL').textContent=plural(k,'день','дня','дней') } $('norm').title=tr?`Сегодня Коран вместо ≈${tr} ${plural(tr,'трека','треков','треков')}`:''; $('hpS').title=sk>1?`${sk} ${plural(sk,'день','дня','дней')} с минимумом`:'';
   let left='';
-  if(nextMg){const ms=nextMg-Date.now(); if(ms>0){const h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4); left=` · до магриба ${h?h+' ч ':''}${m} мин`}}
+  if(nextMg){const ms=nextMg-Date.now(); if(ms>0){const h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4); left=''}}
   const el=$('status'); el.textContent='';
   const b=document.createElement('b');
-  if(SM){ const m=st.sm; b.textContent=`Аят ${m.i+1} из ${m.f.length}`; el.append(b,` · день: ${day.pages.toFixed(1)} из ${goal} стр. · `);
+  if(SM){ const m=st.sm; b.textContent=`Аят ${m.i+1} из ${m.f.length}`; el.append(b,' · ');
     const x=document.createElement('span'); x.className='smX'; x.textContent='выйти из режима'; x.onclick=exitSun; el.append(x) }
-  else { b.textContent=`${day.pages.toFixed(1)} из ${goal} стр.`; el.append(b); el.append(` · старт ${day.start[0]}:${day.start[1]}${left}`) }
+
   renderSun();
-  if(!st.city){el.append(' · ');const c=document.createElement('span');c.className='cityHint';c.textContent='укажите город';c.onclick=openSheet;el.append(c)}
+  if(!st.city){if(el.childNodes.length) el.append(' · ');const c=document.createElement('span');c.className='cityHint';c.textContent='укажите город';c.onclick=openSheet;el.append(c)}
   pushSync();
 }
 // ---------- уровни дня: от «открыл» до цели, следующий всегда рядом ----------
@@ -1967,22 +2097,14 @@ const V=()=>st.vibe!==false;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const LN=l=>V()&&l.vn?l.vn:l.name;
 const LC=l=>V()&&l.vc?pick(l.vc):l.cheer;
-function levels(){ // n — аяты, t — минуты слушания, p — страницы по объёму
-  const g=st.goal||20, L=[
-    {id:'open', name:'Открыл', vn:'Зашёл на сервер', vc:['Намерение засчитано — это уже +1','Ты в игре. Намерение уже записано благим делом'], ok:()=>true, cheer:'Намерение уже записано благим делом', rem:'intent'},
-    {id:'one',  name:'Первый аят', vn:'Первый фарм', vc:['Первый лут есть. Самое сложное позади','Старт засчитан — дальше легче'], n:1, cheer:'Самый маленький шаг — самый важный', rem:'start'},
-    {id:'two',  name:'Пара аятов', vn:'Комбо ×2', vc:['Комбо пошло: каждая буква — ×10','Baraka farming запущен'], n:2, cheer:'За каждую букву — десять благих дел', rem:'letter'},
-    {id:'norm', name:'Норма Ибн Аббаса', vn:'Ранг Ибн Аббаса', vc:['Baraka farming: норма залутана. Коран сегодня не оставлен','Ранг Ибн Аббаса получен. Сегодня ты не из оставивших Коран'], n:NORM, cheer:'Сегодня Коран не оставлен', rem:'norm'},
-    {id:'m5',   name:'5 минут', vn:'5 минут чилла', vc:['Пять минут спокойствия нафармлено','Чилл-бафф активен'], t:5, cheer:'Минуты, которые успокаивают', rem:'calm'},
-    {id:'page', name:'Страница', vn:'Страница — клир', vc:['Страница закрыта. Коран придёт заступником за своих','Клир! Целая страница в копилке'], p:1, cheer:'Коран придёт заступником за своих', rem:'shafaa'},
-    {id:'m10',  name:'10 минут подряд', vn:'10 минут без альт-таба', vc:['Фокус-стрик: дольше, чем обычно держат внимание','10 минут в зоне'], t:10, cheer:'Дольше, чем мы обычно держим внимание', rem:'focus'}];
-  if(g/4>1) L.push({id:'quarter',name:'Четверть цели',vn:'Четверть дейлика',vc:['Четверть дейлика в кармане','Прогресс идёт, фарм не стоит'],p:g/4,cheer:'Любимое Аллаху — постоянное, пусть и малое',rem:'little'});
-  L.push({id:'m25',name:'Один «помидор»',vn:'Помидор собран 🍅',vc:['25 минут — полный забег','Помидор собран, ты красавчик'],t:25,cheer:'25 минут — полный рабочий отрезок',rem:'pomodoro'});
-  if(g/2>Math.max(1,g/4)) L.push({id:'half',name:'Половина цели',vn:'Полдейлика',vc:['Полдейлика. Экватор пройден','Половина — дальше под горку'],p:g/2,cheer:'Ничто так не питает разум и душу',rem:'happy'});
-  L.push({id:'goal',name:'Цель дня',vn:'Дейлик закрыт',vc:['Дейлик закрыт. Столько счастья, сколько хотел','GG: цель дня взята'],p:g,cheer:'Столько счастья, сколько ты хотел',rem:'happy'});
-  L.push({id:'x15',name:'Сверх цели',vn:'Хасанат-гринд',vc:['Сверх дейлика. Читай и поднимайся','Гринд пошёл — читай и поднимайся'],p:g*1.5,cheer:'Читай и поднимайся',rem:'rise'});
-  L.push({id:'x2',name:'Две цели',vn:'Двойной дейлик',vc:['Двойной дейлик. Легенда','Две цели за день — читай и поднимайся'],p:g*2,cheer:'Читай и поднимайся',rem:'rise'});
-  return L;
+function levels(){ // короткая лестница: только то, у чего есть смысл. n — аяты, p — страницы по объёму
+  const g=st.goal||20;
+  return [
+    {id:'open', name:'Открыл', vn:'Открыл', vc:['Намерение уже записано благим делом','Ты здесь — это уже благое дело'], ok:()=>true, cheer:'Намерение уже записано благим делом', rem:'intent'},
+    {id:'one',  name:'Первый аят', vn:'Первый аят', vc:['Первый аят есть. Самое сложное позади','Старт засчитан — дальше легче'], n:1, cheer:'Самый маленький шаг — самый важный', rem:'start'},
+    {id:'norm', name:'Минимум по Ибн Аббасу', vn:'Минимум по Ибн Аббасу', vc:['Минимум по Ибн Аббасу есть. Сегодня Коран не оставлен','Три аята — сегодня ты не из оставивших Коран'], n:NORM, cheer:'Сегодня Коран не оставлен', rem:'norm'},
+    {id:'goal', name:'Цель дня', vn:'Цель дня', vc:['Цель дня выполнена. Столько счастья, сколько хотел','Цель дня взята — читай дальше, если хочется'], p:g, cheer:'Столько счастья, сколько хотел', rem:'happy'},
+  ];
 }
 const lvDone=(l,n,p,sec)=>l.ok?l.ok():l.n?n>=l.n:l.t?sec>=l.t*60:p>=l.p-1e-9;
 const daySec=()=>day?(day.secs||0)+secAcc:0;
@@ -1992,17 +2114,33 @@ function leftTo(l,n,p,sec){ return l.n?`ещё ${l.n-n} ${plural(l.n-n,'аят',
 function progTo(l,n,p,sec,prev){ if(l.n) return n/l.n; if(l.t) return sec/(l.t*60); const a=(prev&&prev.p)||0; return (p-a)/(l.p-a) }
 function renderNorm(n){
   const L=levels(), p=day?day.pages:0, sec=daySec(), k=levelOf(n,p,sec), cur=L[k-1], nx=L[k];
-  const el=$('norm'); el.textContent=''; el.classList.toggle('done',k>=4);
-  const ok=document.createElement('span'); ok.className='ok'; ok.textContent=k>=4?'✓':String(k);
+  const el=$('norm'); el.textContent=''; const kN=L.findIndex(x=>x.id==='norm')+1; el.classList.toggle('done',k>=kN);
+  const ok=document.createElement('span'); ok.className='ok'; ok.textContent=k>=kN?'✓':String(k);
   const t=document.createElement('span'); t.className='lvT';
   const b=document.createElement('b'); b.textContent=LN(cur); t.append(b);
   const left=nx?leftTo(nx,n,p,sec):'';
-  if(nx){ const m=document.createElement('span'); m.className='lvN'; m.textContent=` → ${LN(nx)}: ${left}`; t.append(m) }
+  if(nx&&nx.id!=='goal'){ const m=document.createElement('span'); m.className='lvN'; m.textContent=` → ${LN(nx)}: ${left}`; t.append(m) } // до цели дня и так виден процент
   const bar=document.createElement('i'); bar.className='lvBar';
   bar.style.width=nx?Math.max(4,Math.min(100,Math.round(progTo(nx,n,p,sec,L.slice(0,k).filter(x=>x.p).pop())*100)))+'%':'100%';
   el.append(ok,t,bar);
   el.setAttribute('aria-label',`Уровень ${k}: ${cur.name}`+(nx?`. Дальше ${nx.name}, ${left}`:''));
 }
+$('spMin').onclick=()=>openRem('norm'); $('spP').onclick=openPct; $('spAyB').onclick=openAy;
+function fromG(g){ let s=1; while(s<114&&PRE[s]<g) s++; return [s,g-PRE[s-1]] }
+function openAy(){
+  const L=$('ayL'); L.textContent=''; const rd=day?day.read:[]; $('ayN').textContent=`${rd.length} ${plural(rd.length,'аят','аята','аятов')}`;
+  if(!rd.length){ const e=document.createElement('div'); e.className='ayE'; e.textContent='Пока пусто. Нажмите 🫀 — и первый аят появится здесь.'; L.append(e) }
+  const by=new Map(); for(const g of rd){ const [s,a]=fromG(g); if(!by.has(s)) by.set(s,new Set()); by.get(s).add(a) } // суры в порядке чтения
+  for(const [s,set] of by){ const as=[...set].sort((x,y)=>x-y), R=[]; for(const a of as){ const r=R[R.length-1]; if(r&&a===r[1]+1) r[1]=a; else R.push([a,a]) }
+    const box=document.createElement('div'); box.className='ayS'; const h=document.createElement('h4'); const nm=document.createElement('span'); nm.textContent=`${s}. ${names&&names[s-1]?names[s-1]:'Сура '+s}`;
+    const c=document.createElement('small'); c.textContent=`${as.length} из ${COUNTS[s-1]}`; h.append(nm,c);
+    const row=document.createElement('div'); row.className='ayR';
+    for(const [a,b] of R){ const bt=document.createElement('button'); bt.textContent=a===b?`${s}:${a}`:`${s}:${a}–${b}`; bt.onclick=()=>{ closeAy(); jumpTo(s,a) }; row.append(bt) }
+    box.append(h,row); L.append(box) }
+  $('aySheet').classList.add('on'); $('aySheet').setAttribute('aria-hidden','false');
+}
+function closeAy(){$('aySheet').classList.remove('on');$('aySheet').setAttribute('aria-hidden','true')}
+$('ayClose').onclick=closeAy; $('aySheet').onclick=e=>{if(e.target.id==='aySheet') closeAy()}; $('spX').onclick=()=>openX10();
 $('norm').onclick=()=>{ const L=levels(), k=levelOf(day?day.read.length:0,day?day.pages:0); openRem((L[k]||L[k-1]).rem) };
 // ---------- возвращения: отвлёкся и вернулся — это часть процесса, и она засчитывается ----------
 const AWAY_MS=60000, IDLE_MS=120000;
@@ -2082,6 +2220,7 @@ function pushSync(force){
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') sendSync(false,true) });
 addEventListener('pagehide',()=>sendSync(false,true));
 // кнопка «В виджет»: ручная отправка
+$('syncNow').onclick=()=>$('syncBtn').onclick();
 $('syncBtn').onclick=async()=>{
   if(!st.sync){ openSheet(); toast('Сначала включите «Прогресс в виджете»'); return }
   const b=$('syncBtn'); b.disabled=true; b.style.opacity=.5;
